@@ -706,8 +706,19 @@ async def cb_promo_stars(callback: CallbackQuery) -> None:
     await callback.answer()
 
 
+async def _send_stars_voice_delayed(bot: Bot, chat_id: int, hint_text: str, delay: float = 10.0) -> None:
+    await asyncio.sleep(delay)
+    try:
+        await bot.send_message(chat_id=chat_id, text=hint_text)
+        await send_cached_voice_chat(bot, chat_id, VOICE_PATH)
+    except (TelegramForbiddenError, TelegramBadRequest):
+        pass
+    except Exception as exc:
+        logger.warning("Eroare trimitere vocală stars către %s: %s", chat_id, exc)
+
+
 @dp.callback_query(F.data.startswith("pay_stars:"))
-async def cb_pay_stars(callback: CallbackQuery) -> None:
+async def cb_pay_stars(callback: CallbackQuery, bot: Bot) -> None:
     msg_text = callback.message.text if callback.message else None
     lang = get_lang(callback.from_user.id if callback.from_user else None, msg_text)
     t = TEXTS[lang]
@@ -723,8 +734,9 @@ async def cb_pay_stars(callback: CallbackQuery) -> None:
     )
     await safe_edit(callback, text, stars_keyboard(plan_key, lang))
     if callback.message:
-        await callback.message.answer(text=t["stars_voice_hint"])
-        await send_cached_voice(callback.message, VOICE_PATH)
+        asyncio.create_task(
+            _send_stars_voice_delayed(bot, callback.message.chat.id, t["stars_voice_hint"], 10.0)
+        )
     await callback.answer()
 
 
