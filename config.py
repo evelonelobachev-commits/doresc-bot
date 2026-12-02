@@ -72,19 +72,16 @@ TEXTS = {
             "🔥 <b>Ofertă specială valabilă 24 de ore!</b>\n\n"
             "👇 <b>Alege posibilitățile programei:</b>\n\n"
             "<b>1)</b> Dacă alegi prima variantă, primești: afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul — <s>$20</s> <b>$6</b>\n\n"
-            "<b>2)</b> Dacă alegi varianta 2, primești: afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile — <s>$35</s> <b>$12</b>\n\n"
-            "<b>3)</b> Dacă alegi varianta 3, primești: toate funcțiile numite + primești acces la foto ca să le vezi + primești acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle — <s>$100</s> <b>$24 💎</b>"
+            "<b>2)</b> Dacă alegi varianta 2, primești: afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile + primești acces la foto ca să le vezi + primești acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle — <s>$100</s> <b>$12 💎</b>"
         ),
-        "plan_titles": {"sub_1": "Varianta 1", "sub_2": "Varianta 2", "sub_3": "Varianta 3"},
+        "plan_titles": {"sub_1": "Varianta 1", "sub_2": "Varianta 2"},
         "plan_buttons": {
             "sub_1": "Varianta 1 — $6",
-            "sub_2": "Varianta 2 — $12",
-            "sub_3": "Varianta 3 — $24 💎",
+            "sub_2": "Varianta 2 — $12 💎",
         },
         "plan_descs": {
             "sub_1": "afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul",
-            "sub_2": "afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile",
-            "sub_3": "toate funcțiile numite + acces la foto ca să le vezi + acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle",
+            "sub_2": "afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile + acces la foto ca să le vezi + acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle",
         },
         "choose_pay": "📦 <b>{title}</b>\nInclude: <i>{desc}</i>\n\n💳 <b>Alege metoda de plată:</b>",
         "crypto": (
@@ -127,19 +124,16 @@ TEXTS = {
             "🔥 <b>Специальное предложение действует 24 часа!</b>\n\n"
             "👇 <b>Выберите возможности программы:</b>\n\n"
             "<b>1)</b> Если выберете 1-й вариант, получите: узнаёте последний визит в TikTok, узнаёте, на каких сайтах была девушка/парень — <s>$20</s> <b>$6</b>\n\n"
-            "<b>2)</b> Если выберете 2-й вариант, получите: узнаёте последний визит в TikTok, узнаёте, на каких сайтах была девушка/парень, узнаёте активность друзей и лайков, узнаёте, во сколько посещались сайты — <s>$35</s> <b>$12</b>\n\n"
-            "<b>3)</b> Если выберете 3-й вариант, получите: все перечисленные функции + доступ к фото, чтобы их видеть + доступ к профилю, чтобы писать человеку с фейк-аккаунта и он не узнал — <s>$100</s> <b>$24 💎</b>"
+            "<b>2)</b> Если выберете 2-й вариант, получите: узнаёте последний визит в TikTok, узнаёте, на каких сайтах была девушка/парень, узнаёте активность друзей и лайков, узнаёте, во сколько посещались сайты + доступ к фото, чтобы их видеть + доступ к профилю, чтобы писать человеку с фейк-аккаунта и он не узнал — <s>$100</s> <b>$12 💎</b>"
         ),
-        "plan_titles": {"sub_1": "Вариант 1", "sub_2": "Вариант 2", "sub_3": "Вариант 3"},
+        "plan_titles": {"sub_1": "Вариант 1", "sub_2": "Вариант 2"},
         "plan_buttons": {
             "sub_1": "Вариант 1 — $6",
-            "sub_2": "Вариант 2 — $12",
-            "sub_3": "Вариант 3 — $24 💎",
+            "sub_2": "Вариант 2 — $12 💎",
         },
         "plan_descs": {
             "sub_1": "узнаёте последний визит в TikTok, на каких сайтах была девушка/парень",
-            "sub_2": "узнаёте последний визит в TikTok, на каких сайтах была девушка/парень, активность друзей и лайков, во сколько посещались сайты",
-            "sub_3": "все перечисленные функции + доступ к фото + доступ к профилю, чтобы писать с фейк-аккаунта и никто не узнал",
+            "sub_2": "узнаёте последний визит в TikTok, на каких сайтах была девушка/парень, активность друзей и лайков, во сколько посещались сайты + доступ к фото + доступ к профилю, чтобы писать с фейк-аккаунта и никто не узнал",
         },
         "choose_pay": "📦 <b>{title}</b>\nВключает: <i>{desc}</i>\n\n💳 <b>Выберите способ оплаты:</b>",
         "crypto": (
@@ -190,7 +184,7 @@ PROMO_POST_TEXT = (
     "pentru a obține accesul complet 👇"
 )
 
-# 3 variante de cumpărare
+# 2 variante de cumpărare
 SUBSCRIPTIONS = {
     "sub_1": {
         "button": "Varianta 1 — $6",
@@ -201,20 +195,12 @@ SUBSCRIPTIONS = {
         "url": "https://t.me/+Eyk81fWLaLgyZTlk",
     },
     "sub_2": {
-        "button": "Varianta 2 — $12",
+        "button": "Varianta 2 — $12 💎",
         "title": "Varianta 2",
         "price_stars": "500 ⭐️",
         "price_usd": "$12",
-        "description": "afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile",
+        "description": "afli ultima vizită pe TikTok, afli pe ce site-uri a fost iubita/iubitul, afli activitatea prietenilor și a like-urilor, afli la ce oră a vizitat site-urile + acces la foto ca să le vezi + acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle",
         "url": "https://t.me/+YhFLrai3nb45OGY0",
-    },
-    "sub_3": {
-        "button": "Varianta 3 — $24 💎",
-        "title": "Varianta 3",
-        "price_stars": "1000 ⭐️",
-        "price_usd": "$24",
-        "description": "toate funcțiile numite + acces la foto ca să le vezi + acces la profil ca să poți scrie persoanei de pe un cont fals ca să nu afle",
-        "url": "https://t.me/+AU1cYqzWVPY0ZTM0",
     },
 }
 
