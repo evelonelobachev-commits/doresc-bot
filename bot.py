@@ -577,6 +577,8 @@ async def cb_get_access(callback: CallbackQuery) -> None:
 
 @dp.callback_query(F.data.startswith("plan:"))
 async def cb_select_plan(callback: CallbackQuery) -> None:
+    if callback.message:
+        _cancel_stars_voice_task(callback.message.chat.id)
     msg_text = callback.message.text if callback.message else None
     lang = get_lang(callback.from_user.id if callback.from_user else None, msg_text)
     t = TEXTS[lang]
@@ -595,6 +597,8 @@ async def cb_select_plan(callback: CallbackQuery) -> None:
 
 @dp.callback_query(F.data.startswith("pay_crypto:"))
 async def cb_pay_crypto(callback: CallbackQuery) -> None:
+    if callback.message:
+        _cancel_stars_voice_task(callback.message.chat.id)
     msg_text = callback.message.text if callback.message else None
     lang = get_lang(callback.from_user.id if callback.from_user else None, msg_text)
     t = TEXTS[lang]
@@ -707,15 +711,30 @@ async def cb_promo_stars(callback: CallbackQuery) -> None:
     await callback.answer()
 
 
+_stars_voice_tasks: dict[int, asyncio.Task] = {}
+
+
+def _cancel_stars_voice_task(chat_id: int) -> None:
+    task = _stars_voice_tasks.pop(chat_id, None)
+    if task and not task.done():
+        task.cancel()
+
+
 async def _send_stars_voice_delayed(bot: Bot, chat_id: int, hint_text: str, delay: float = 10.0) -> None:
-    await asyncio.sleep(delay)
     try:
+        await asyncio.sleep(delay)
         await bot.send_message(chat_id=chat_id, text=hint_text)
         await send_cached_voice_chat(bot, chat_id, VOICE_PATH)
+    except asyncio.CancelledError:
+        pass
     except (TelegramForbiddenError, TelegramBadRequest):
         pass
     except Exception as exc:
         logger.warning("Eroare trimitere vocală stars către %s: %s", chat_id, exc)
+    finally:
+        current = asyncio.current_task()
+        if current and _stars_voice_tasks.get(chat_id) is current:
+            _stars_voice_tasks.pop(chat_id, None)
 
 
 @dp.callback_query(F.data.startswith("pay_stars:"))
@@ -735,8 +754,10 @@ async def cb_pay_stars(callback: CallbackQuery, bot: Bot) -> None:
     )
     await safe_edit(callback, text, stars_keyboard(plan_key, lang))
     if callback.message:
-        asyncio.create_task(
-            _send_stars_voice_delayed(bot, callback.message.chat.id, t["stars_voice_hint"], 10.0)
+        chat_id = callback.message.chat.id
+        _cancel_stars_voice_task(chat_id)
+        _stars_voice_tasks[chat_id] = asyncio.create_task(
+            _send_stars_voice_delayed(bot, chat_id, t["stars_voice_hint"], 10.0)
         )
     await callback.answer()
 
